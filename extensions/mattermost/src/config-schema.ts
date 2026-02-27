@@ -34,6 +34,17 @@ const MattermostAccountSchemaBase = z
         reactions: z.boolean().optional(),
       })
       .optional(),
+    groups: z
+      .record(
+        z.string(),
+        z
+          .object({
+            chatmode: z.enum(["oncall", "onmessage", "onchar"]).optional(),
+            oncharPrefixes: z.array(z.string()).optional(),
+          })
+          .strict(),
+      )
+      .optional(),
   })
   .strict();
 

@@ -541,8 +541,13 @@ export async function monitorMattermostProvider(opts: MonitorMattermostOpts = {}
       });
     };
 
-    const oncharEnabled = account.chatmode === "onchar" && kind !== "direct";
-    const oncharPrefixes = oncharEnabled ? resolveOncharPrefixes(account.oncharPrefixes) : [];
+    // Per-channel chatmode override: groups[channelId] takes precedence over account-level
+    const channelGroupOverride = kind !== "direct" ? account.config.groups?.[channelId] : undefined;
+    const effectiveChatmode = channelGroupOverride?.chatmode ?? account.chatmode;
+    const effectiveOncharPrefixes = channelGroupOverride?.oncharPrefixes ?? account.oncharPrefixes;
+
+    const oncharEnabled = effectiveChatmode === "onchar" && kind !== "direct";
+    const oncharPrefixes = oncharEnabled ? resolveOncharPrefixes(effectiveOncharPrefixes) : [];
     const oncharResult = oncharEnabled
       ? stripOncharPrefix(rawText, oncharPrefixes)
       : { triggered: false, stripped: rawText };

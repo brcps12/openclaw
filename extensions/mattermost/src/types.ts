@@ -54,6 +54,26 @@ export type MattermostAccountConfig = {
     /** Enable message reaction actions. Default: true. */
     reactions?: boolean;
   };
+  /**
+   * Per-channel (group) overrides. Key is the Mattermost channel ID.
+   * Settings here override the account-level defaults for that specific channel.
+   * Only applies to non-DM channels (group / channel / thread).
+   *
+   * @example
+   * groups: {
+   *   "uof3ho31wfnifqwh6upsmx1nde": { chatmode: "onmessage" },
+   *   "hq961cwxbprsxrfs78ta97ekde": { chatmode: "oncall" },
+   * }
+   */
+  groups?: Record<
+    string,
+    {
+      /** Override chatmode for this channel. */
+      chatmode?: MattermostChatMode;
+      /** Override onchar prefix characters for this channel. */
+      oncharPrefixes?: string[];
+    }
+  >;
 };
 
 export type MattermostConfig = {
